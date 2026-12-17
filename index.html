@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hall Effect Virtual Experiment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #17365d;
+        }
+
+        .setup {
+            text-align: center;
+            margin: 20px;
+            font-size: 20px;
+        }
+        .hall-diagram {
+    background: #f8fbff;
+    border: 2px solid #b8cce4;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.magnetic-field {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.magnetic-field span {
+    font-size: 25px;
+}
+.field-arrows {
+    display: inline-block;
+    animation: moveField 1.2s infinite;
+}
+
+.moving-current {
+    display: inline-block;
+    animation: moveCurrent 1.2s infinite;
+}
+
+@keyframes moveField {
+    0% {
+        opacity: 0.3;
+        transform: translateY(-5px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(5px);
+    }
+
+    100% {
+        opacity: 0.3;
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes moveCurrent {
+    0% {
+        opacity: 0.3;
+        transform: translateX(-5px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(5px);
+    }
+
+    100% {
+        opacity: 0.3;
+        transform: translateX(-5px);
+    }
+}
+
+.sample {
+    position: relative;
+    display: inline-block;
+    padding: 30px 60px;
+}
+
+.semiconductor {
+    background: #dcecff;
+    border: 3px solid #1769aa;
+    padding: 35px 60px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.current-arrow {
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #1769aa;
+}
+
+.voltage-arrow {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+        .magnets {
+            font-size: 28px;
+            margin: 15px;
+        }
+
+        .control {
+            margin: 25px 0;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #174a7c;
+        }
+
+        .observation {
+            background: #eef6ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #voltage {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d35400;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0d4f82;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #bbb;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #dcecff;
+        }
+
+        canvas {
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid #999;
+            margin-top: 20px;
+        }
+        .student-details {
+    background: #f8fbff;
+    border: 2px solid #b8cce4;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.student-details h2 {
+    margin-top: 0;
+}
+
+.student-details label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.student-details input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+   <div class="student-details">
+    <h2>Student Details</h2>
+
+    <label>Name:</label>
+    <input type="text" id="studentName" placeholder="Enter your name">
+
+    <label>USN / Roll No:</label>
+    <input type="text" id="studentUSN" placeholder="Enter your USN or Roll No">
+
+    <label>Branch:</label>
+    <input type="text" id="studentBranch" placeholder="Enter your branch">
+</div> 
+
+    <h1>Hall Effect Virtual Experiment</h1>
+
+    <p style="text-align:center;">
+        This website allows us to perform a virtual Hall Effect experiment.
+    </p>
+   <h2>Experiment Details</h2>
+
+<div class="control">
+
+    <label><b>Semiconductor Material:</b></label>
+
+    <select id="material">
+        <option value="Silicon">Silicon</option>
+        <option value="Germanium">Germanium</option>
+    </select>
+
+</div>
+
+<div class="control">
+
+    <label><b>Sample Thickness:</b></label>
+
+    <input
+        id="thickness"
+        type="number"
+        value="1"
+        min="0.1"
+        step="0.1"
+    >
+
+    <span class="value">mm</span>
+
+</div> 
+
+    <h2>Hall Effect Setup</h2>
+    <h2>Aim</h2>
+
+<p>
+    To study the Hall Effect and observe the variation of Hall voltage
+    with current and magnetic field.
+</p>
+
+<h2>Theory</h2>
+
+<p>
+    When a current-carrying semiconductor is placed in a magnetic field
+    perpendicular to the direction of current, a voltage is produced
+    across the semiconductor. This voltage is called Hall voltage.
+</p>
+
+<h2>Hall Effect Formula</h2>
+
+<p>
+    Hall coefficient:
+    <b>R<sub>H</sub> = V<sub>H</sub> / (I × B)</b>
+</p>
+
+<p>
+    Where:
+    <br>
+    V<sub>H</sub> = Hall voltage
+    <br>
+    I = Current
+    <br>
+    B = Magnetic field
+</p>
+<h2>Hall Coefficient Calculation</h2>
+
+<div class="observation">
+
+    <p>
+        Hall Coefficient =
+        <span id="hallCoefficient">0.00</span>
+    </p>
+
+    <button onclick="calculateHallCoefficient()">
+        Calculate Hall Coefficient
+    </button>
+
+</div>
+<div class="hall-diagram">
+
+    <div class="magnetic-field">
+        <b>N</b>
+     <span class="field-arrows">↓ ↓ ↓</span>  
+        <b>S</b>
+    </div>
+
+    <div class="sample">
+     <div class="current-arrow">
+    I <span class="moving-current">→ → →</span>
+</div>   
+
+        <div class="semiconductor">
+            Semiconductor
+        </div>
+
+        <div class="voltage-arrow">
+            V<sub>H</sub> ↑
+        </div>
+    </div>
+
+    <p>
+        <b>Current (I)</b> flows through the semiconductor,
+        while the magnetic field (B) is applied perpendicular
+        to the current.
+    </p>
+
+</div>
+
+    >    <!-- CURRENT -->
+    <div class="control">
+        <label><b>Current:</b></label>
+
+        <input
+            id="current"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            oninput="calculateVoltage()"
+            disabled>
+        >
+
+        <p>
+            Current =
+            <span id="currentValue" class="value">50</span>
+            mA
+        </p>
+    </div>
+
+    <!-- MAGNETIC FIELD -->
+    <div class="control">
+        <label><b>Magnetic Field:</b></label>
+
+        <input
+            id="field"
+            type="range"
+            min="0"
+            max="500"
+            value="100"
+            oninput="calculateVoltage()"
+            disabled>
+        >
+
+        <p>
+            Magnetic Field =
+            <span id="fieldValue" class="value">100</span>
+            mT
+        </p>
+    </div>
+
+    <hr>
+
+    <!-- OBSERVATION -->
+    <h2>Observation</h2>
+
+    <div class="observation">
+
+        <p>
+            Hall Voltage =
+            <span id="voltage">50.00</span>
+            mV
+        </p>
+
+<button onclick="document.getElementById('current').disabled=false; document.getElementById('field').disabled=false;">
+    Start Experiment
+</button>
+
+<button onclick="document.getElementById('current').disabled=true; document.getElementById('field').disabled=true;">
+    Stop Experiment
+</button>
+
+<button onclick="takeReading()">
+    Take Reading
+</button>
+
+<button onclick="clearReadings()">
+    Clear Readings
+</button>
+
+<button onclick="resetExperiment()">
+    Reset Experiment
+</button>
+
+    </div>
+
+    <!-- TABLE -->
+    <h2>Observation Table</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Current (mA)</th>
+                <th>Magnetic Field (mT)</th>
+                <th>Hall Voltage (mV)</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <!-- GRAPH -->
+    <h2>Hall Voltage vs Current</h2>
+
+    <canvas id="myGraph" width="700" height="350"></canvas>
+   <h2>Result</h2>
+
+<p>
+    The Hall Effect was studied successfully using the virtual experiment.
+    The Hall voltage was observed to vary with the applied current and
+    magnetic field.
+</p> 
+
+</div>
+
+<script>
+
+    // Get HTML elements
+    const current = document.getElementById("current");
+    const field = document.getElementById("field");
+
+    const currentValue = document.getElementById("currentValue");
+    const fieldValue = document.getElementById("fieldValue");
+    const voltage = document.getElementById("voltage");
+
+    const tableBody = document.getElementById("tableBody");
+
+    const graph = document.getElementById("myGraph");
+    const ctx = graph.getContext("2d");
+
+    // Store readings
+    let readings = [];
+
+
+    // Calculate Hall Voltage
+    function calculateVoltage() {
+
+        let I = Number(current.value);
+        let B = Number(field.value);
+
+        // Virtual experiment formula
+        let V = (I * B) / 100;
+
+        currentValue.innerText = I;
+        fieldValue.innerText = B;
+        voltage.innerText = V.toFixed(2);
+    }
+   function calculateHallCoefficient() {
+
+    let I_mA = Number(current.value);
+    let B_mT = Number(field.value);
+    let V_mV = Number(voltage.innerText);
+    let thickness_mm = Number(document.getElementById("thickness").value);
+
+    // Convert to SI units
+    let I = I_mA / 1000;
+    let B = B_mT / 1000;
+    let V = V_mV / 1000;
+    let t = thickness_mm / 1000;
+
+    // Hall coefficient: RH = (VH × t) / (I × B)
+    let RH = (V * t) / (I * B);
+
+    document.getElementById("hallCoefficient").innerText =
+        RH.toExponential(3) + " m³/C";
+} 
+
+    // Take reading
+    function takeReading() {
+
+        let I = Number(current.value);
+        let B = Number(field.value);
+        let V = (I * B) / 100;
+
+        readings.push({
+            current: I,
+            field: B,
+            voltage: V
+        });
+
+        let row = tableBody.insertRow();
+
+        row.insertCell(0).innerText = readings.length;
+        row.insertCell(1).innerText = I;
+        row.insertCell(2).innerText = B;
+        row.insertCell(3).innerText = V.toFixed(2);
+
+        drawGraph();
+    }
+
+
+    // Draw graph
+   
+
+            let x = left + (point.current / 100) * width;
+
+            let y = bottom -
+                    (point.voltage / 500) * height;
+
+            ctx.beginPath();
+ function drawGraph() {
+
+    ctx.clearRect(0, 0, graph.width, graph.height);
+
+    let left = 70;
+    let bottom = 300;
+    let width = 580;
+    let height = 230;
+
+    // Grid lines
+    ctx.strokeStyle = "#dddddd";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 5; i++) {
+
+        let y = bottom - (i * height / 5);
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(left + width, y);
+        ctx.stroke();
+    }
+
+    for (let i = 0; i <= 5; i++) {
+
+        let x = left + (i * width / 5);
+
+        ctx.beginPath();
+        ctx.moveTo(x, 50);
+        ctx.lineTo(x, bottom);
+        ctx.stroke();
+    }
+
+    // Axes
+    ctx.strokeStyle = "black";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.moveTo(left, 50);
+    ctx.lineTo(left, bottom);
+    ctx.lineTo(left + width, bottom);
+    ctx.stroke();
+
+    // Axis labels
+    ctx.fillStyle = "black";
+    ctx.font = "14px Arial";
+
+    ctx.fillText("Hall Voltage (mV)", 10, 35);
+    ctx.fillText("Current (mA)", 300, 340);
+
+    // X-axis values
+    for (let i = 0; i <= 5; i++) {
+
+        let value = i * 20;
+        let x = left + (i * width / 5);
+
+        ctx.fillText(value, x - 8, bottom + 20);
+    }
+
+    // Y-axis values
+    for (let i = 0; i <= 5; i++) {
+
+        let value = i * 100;
+        let y = bottom - (i * height / 5);
+
+        ctx.fillText(value, 35, y + 5);
+    }
+
+    // Connect readings with a line
+    if (readings.length > 1) {
+
+        ctx.beginPath();
+
+        readings.forEach(function(point, index) {
+
+            let x = left + (point.current / 100) * width;
+            let y = bottom -
+                    (point.voltage / 500) * height;
+
+            if (index === 0) {
+                ctx.moveTo(x, y);
+            } else {
+                ctx.lineTo(x, y);
+            }
+        });
+
+        ctx.stroke();
+    }
+
+    // Draw points
+    readings.forEach(function(point) {
+
+        let x = left + (point.current / 100) * width;
+
+        let y = bottom -
+                (point.voltage / 500) * height;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, 2 * Math.PI);
+        ctx.fill();
+    });
+}
+function clearReadings() {
+
+    readings = [];
+
+    tableBody.innerHTML = "";
+
+    drawGraph();
+}
+
+
+    // Reset experiment
+    function resetExperiment() {
+
+        current.value = 50;
+        field.value = 100;
+
+        readings = [];
+
+        tableBody.innerHTML = "";
+
+        calculateVoltage();
+        drawGraph();
+    }
+    let experimentRunning = false;
+    current.disabled = true;
+field.disabled = true;
+
+function startExperiment() {
+    experimentRunning = true;
+
+    document.getElementById("current").disabled = false;
+    document.getElementById("field").disabled = false;
+
+    calculateVoltage();
+}
+function stopExperiment() {
+    experimentRunning = false;
+
+    document.getElementById("current").disabled = true;
+    document.getElementById("field").disabled = true;
+}
+
+    
+// Initial display
+    calculateVoltage();
+    drawGraph();
+
+</script>
+
+</body>
+</html>
